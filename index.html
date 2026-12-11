@@ -52,14 +52,33 @@
 
   <main class="workspace">
     <h1>Workspace</h1>
-    <p class="draft">Draft r6</p>
+    <p class="draft" data-workspace-version>Draft r6</p>
     <div class="workspace-panels">
-      <section class="panel" aria-label="Conversation"></section>
+      <section class="panel chat-panel" aria-label="Conversation">
+        <h2 class="chat-heading">Chat</h2>
+        <ol class="chat-messages">
+          <li class="chat-message chat-message-user">
+            <span class="chat-speaker">You</span>
+            <p>Rename the document to “Minecraft Sword Guide”.</p>
+          </li>
+          <li class="chat-message">
+            <span class="chat-speaker">T3X Assistant</span>
+            <p>The title change is ready to save.</p>
+            <a class="chat-draft-link" href="#workspace-standard-panel" data-chat-draft="Minecraft Sword Guide">
+              Open draft <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ol>
+      </section>
       <section class="workspace-tools" aria-label="Workspace tools">
         <div class="workspace-tab-bar">
           <div class="workspace-tabs" role="tablist" aria-label="Open cards">
             <div class="workspace-tab-item" role="presentation">
-              <button type="button" id="workspace-launch-tab" class="workspace-tab" role="tab" aria-selected="true" aria-controls="workspace-launch-panel"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New tab</button>
+              <button type="button" id="workspace-standard-tab" class="workspace-tab" role="tab" aria-selected="true" aria-controls="workspace-standard-panel">Standard</button>
+              <button type="button" class="workspace-tab-close" aria-label="Close Standard tab" tabindex="-1">×</button>
+            </div>
+            <div class="workspace-tab-item" role="presentation" hidden>
+              <button type="button" id="workspace-launch-tab" class="workspace-tab" role="tab" aria-selected="false" tabindex="-1" aria-controls="workspace-launch-panel"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>New tab</button>
               <button type="button" class="workspace-tab-close" aria-label="Close New tab tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
             <div class="workspace-tab-item" role="presentation" hidden>
@@ -67,8 +86,8 @@
               <button type="button" class="workspace-tab-close" aria-label="Close YAML tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
             <div class="workspace-tab-item" role="presentation" hidden>
-              <button type="button" id="workspace-content-tab" class="workspace-tab" role="tab" data-view="structure" aria-selected="false" aria-controls="workspace-content-panel" tabindex="-1">Structure</button>
-              <button type="button" class="workspace-tab-close" aria-label="Close Structure tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+              <button type="button" id="workspace-content-tab" class="workspace-tab" role="tab" data-view="structure" aria-selected="false" aria-controls="workspace-content-panel" tabindex="-1">Content</button>
+              <button type="button" class="workspace-tab-close" aria-label="Close Content tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
             <div class="workspace-tab-item" role="presentation" hidden>
               <button type="button" id="workspace-edit-tab" class="workspace-tab" role="tab" data-view="structure" data-edit aria-selected="false" aria-controls="workspace-edit-panel" tabindex="-1">Edit</button>
@@ -107,73 +126,59 @@
               <button type="button" class="workspace-tab-close" aria-label="Close Branches tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
             <div class="workspace-tab-item" role="presentation" hidden>
-              <button type="button" id="workspace-pr-tab" class="workspace-tab" role="tab" aria-selected="false" aria-controls="workspace-pr-panel" tabindex="-1">Pull requests</button>
-              <button type="button" class="workspace-tab-close" aria-label="Close Pull requests tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+              <button type="button" id="workspace-pr-tab" class="workspace-tab" role="tab" aria-selected="false" aria-controls="workspace-pr-panel" tabindex="-1">PR</button>
+              <button type="button" class="workspace-tab-close" aria-label="Close PR tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
             <div class="workspace-tab-item" role="presentation" hidden>
               <button type="button" id="workspace-history-tab" class="workspace-tab" role="tab" aria-selected="false" aria-controls="workspace-history-panel" tabindex="-1">History</button>
               <button type="button" class="workspace-tab-close" aria-label="Close History tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
             </div>
-            <div class="workspace-tab-item" role="presentation" hidden>
-              <button type="button" id="workspace-changes-tab" class="workspace-tab" role="tab" aria-selected="false" aria-controls="workspace-changes-panel" tabindex="-1">Changes</button>
-              <button type="button" class="workspace-tab-close" aria-label="Close Changes tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-            </div>
-            <div class="workspace-tab-item" role="presentation" hidden>
-              <button type="button" id="workspace-schema-tab" class="workspace-tab" role="tab" aria-selected="false" aria-controls="workspace-schema-panel" tabindex="-1">Schema</button>
-              <button type="button" class="workspace-tab-close" aria-label="Close Schema tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-            </div>
-            <div class="workspace-tab-item" role="presentation" hidden>
-              <button type="button" id="workspace-run-tab" class="workspace-tab" role="tab" aria-selected="false" aria-controls="workspace-run-panel" tabindex="-1">Run</button>
-              <button type="button" class="workspace-tab-close" aria-label="Close Run tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-            </div>
-            <div class="workspace-tab-item" role="presentation" hidden>
-              <button type="button" id="workspace-community-tab" class="workspace-tab" role="tab" aria-selected="false" aria-controls="workspace-community-panel" tabindex="-1">Community</button>
-              <button type="button" class="workspace-tab-close" aria-label="Close Community tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-            </div>
-            <div class="workspace-tab-item" role="presentation" hidden>
-              <button type="button" id="workspace-settings-tab" class="workspace-tab" role="tab" aria-selected="false" aria-controls="workspace-settings-panel" tabindex="-1">Settings</button>
-              <button type="button" class="workspace-tab-close" aria-label="Close Settings tab" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-            </div>
           </div>
-          <button type="button" class="workspace-icon-button" data-new-tab aria-label="New tab" title="New tab" hidden><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+          <button type="button" class="workspace-icon-button" data-new-tab aria-label="New tab" title="New tab"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
           <button type="button" class="workspace-icon-button" data-expand aria-label="Expand workspace" aria-pressed="false" title="Expand workspace"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg></button>
         </div>
-        <div class="workspace-launcher" id="workspace-launch-panel" role="tabpanel" aria-labelledby="workspace-launch-tab">
+        <div id="workspace-standard-panel" role="tabpanel" aria-labelledby="workspace-standard-tab">
+          <section class="standard-flow">
+            <div class="standard-content">
+              <h2 data-step-title tabindex="-1">Draft</h2>
+              <div data-step-content><p>Loading workspace.yaml…</p></div>
+              <p class="standard-status" data-step-status role="status" hidden></p>
+            </div>
+            <footer class="standard-actions" data-step-actions hidden></footer>
+          </section>
+        </div>
+        <div class="workspace-launcher" id="workspace-launch-panel" role="tabpanel" aria-labelledby="workspace-launch-tab" hidden>
           <label class="launcher-search">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
-            <input type="search" data-card-search aria-label="Search cards" placeholder="Search cards in draft and commits…">
+            <input type="search" data-card-search aria-label="Search cards" placeholder="Search cards…">
           </label>
-          <section class="launcher-section" data-launcher-section aria-labelledby="launcher-open-title">
-            <h2 id="launcher-open-title">Open</h2>
+          <section class="launcher-section" data-launcher-section aria-labelledby="launcher-editing-title">
+            <h2 id="launcher-editing-title">View and edit</h2>
             <div class="launcher-grid launcher-open-grid">
-              <button type="button" class="launcher-tile" data-open="changes" data-keywords="workflow draft save diff review verify commit edit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg><span>Changes</span></button>
-              <button type="button" class="launcher-tile" data-open="content" data-keywords="content instance field"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="M3 10a2 2 0 0 0 2 2h3"></path><path d="M3 5v12a2 2 0 0 0 2 2h3"></path></svg><span>Structure</span></button>
-              <button type="button" class="launcher-tile" data-open="history" data-keywords="commit version branches"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg><span>History</span></button>
+              <button type="button" class="launcher-tile" data-open="yaml"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="m5 16-3 3 3 3"></path><path d="m9 22 3-3-3-3"></path></svg><span>YAML</span></button>
+              <button type="button" class="launcher-tile" data-open="content"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="M3 10a2 2 0 0 0 2 2h3"></path><path d="M3 5v12a2 2 0 0 0 2 2h3"></path></svg><span>Content</span></button>
+              <button type="button" class="launcher-tile" data-open="edit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg><span>Edit</span></button>
+              <button type="button" class="launcher-tile" data-open="code"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 9-3 3 3 3"></path><path d="m14 15 3-3-3-3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg><span>Edit in Code</span></button>
+            </div>
+          </section>
+          <section class="launcher-section" data-launcher-section aria-labelledby="launcher-workflow-title">
+            <h2 id="launcher-workflow-title">Workflow</h2>
+            <div class="launcher-grid">
+              <button type="button" class="launcher-tile" data-open="standard"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg><span>Standard</span></button>
+              <button type="button" class="launcher-tile" data-open="draft"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span>Draft</span></button>
+              <button type="button" class="launcher-tile" data-open="save"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg><span>Save</span></button>
+              <button type="button" class="launcher-tile" data-open="diff"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v14"></path><path d="M5 10h14"></path><path d="M5 21h14"></path></svg><span>Diff</span></button>
+              <button type="button" class="launcher-tile" data-open="review"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Review</span></button>
+              <button type="button" class="launcher-tile" data-open="verify"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Verify</span></button>
+              <button type="button" class="launcher-tile" data-open="commit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><line x1="3" x2="9" y1="12" y2="12"></line><line x1="15" x2="21" y1="12" y2="12"></line></svg><span>Commit</span></button>
             </div>
           </section>
           <section class="launcher-section" data-launcher-section aria-labelledby="launcher-repository-title">
             <h2 id="launcher-repository-title">Repository</h2>
             <div class="launcher-grid">
-              <button type="button" class="launcher-tile" data-open="yaml" data-keywords="yaml source code"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg><span>State</span></button>
-              <button type="button" class="launcher-tile" data-open="schema" data-keywords="definition"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg><span>Schema</span></button>
-              <button type="button" class="launcher-tile" data-open="run" data-keywords="checks verification"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Run</span></button>
-              <button type="button" class="launcher-tile" data-open="pr" data-keywords="pr merge"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg><span>Pull requests</span></button>
-              <button type="button" class="launcher-tile" data-open="community"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg><span>Community</span></button>
-              <button type="button" class="launcher-tile" data-open="settings"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Settings</span></button>
-            </div>
-          </section>
-          <section class="launcher-section" data-launcher-section data-search-only aria-labelledby="launcher-results-title" hidden>
-            <h2 id="launcher-results-title">Other cards</h2>
-            <div class="launcher-grid">
-              <button type="button" class="launcher-tile" data-open="edit"><span>Edit</span></button>
-              <button type="button" class="launcher-tile" data-open="code"><span>Edit in Code</span></button>
-              <button type="button" class="launcher-tile" data-open="draft"><span>Draft</span></button>
-              <button type="button" class="launcher-tile" data-open="save"><span>Save</span></button>
-              <button type="button" class="launcher-tile" data-open="diff"><span>Diff</span></button>
-              <button type="button" class="launcher-tile" data-open="review"><span>Review</span></button>
-              <button type="button" class="launcher-tile" data-open="verify"><span>Verify</span></button>
-              <button type="button" class="launcher-tile" data-open="commit"><span>Commit</span></button>
-              <button type="button" class="launcher-tile" data-open="branches"><span>Branches</span></button>
+              <button type="button" class="launcher-tile" data-open="branches"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg><span>Branches</span></button>
+              <button type="button" class="launcher-tile" data-open="pr"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg><span>PR</span></button>
+              <button type="button" class="launcher-tile" data-open="history"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg><span>History</span></button>
             </div>
           </section>
           <p class="launcher-empty" data-launcher-empty role="status" hidden>No cards found.</p>
@@ -261,38 +266,6 @@
         <div id="workspace-history-panel" role="tabpanel" aria-labelledby="workspace-history-tab" tabindex="0" hidden>
           <section class="yaml-card workspace-placeholder">
             <h2>History</h2>
-          </section>
-        </div>
-        <div id="workspace-changes-panel" role="tabpanel" aria-labelledby="workspace-changes-tab" hidden>
-          <section class="workspace-launcher" aria-label="Changes cards">
-            <div class="launcher-grid">
-              <button type="button" class="launcher-tile" data-open="draft"><span>Draft</span></button>
-              <button type="button" class="launcher-tile" data-open="save"><span>Save</span></button>
-              <button type="button" class="launcher-tile" data-open="diff"><span>Diff</span></button>
-              <button type="button" class="launcher-tile" data-open="review"><span>Review</span></button>
-              <button type="button" class="launcher-tile" data-open="verify"><span>Verify</span></button>
-              <button type="button" class="launcher-tile" data-open="commit"><span>Commit</span></button>
-            </div>
-          </section>
-        </div>
-        <div id="workspace-schema-panel" role="tabpanel" aria-labelledby="workspace-schema-tab" tabindex="0" hidden>
-          <section class="yaml-card workspace-placeholder">
-            <h2>Schema</h2>
-          </section>
-        </div>
-        <div id="workspace-run-panel" role="tabpanel" aria-labelledby="workspace-run-tab" tabindex="0" hidden>
-          <section class="yaml-card workspace-placeholder">
-            <h2>Run</h2>
-          </section>
-        </div>
-        <div id="workspace-community-panel" role="tabpanel" aria-labelledby="workspace-community-tab" tabindex="0" hidden>
-          <section class="yaml-card workspace-placeholder">
-            <h2>Community</h2>
-          </section>
-        </div>
-        <div id="workspace-settings-panel" role="tabpanel" aria-labelledby="workspace-settings-tab" tabindex="0" hidden>
-          <section class="yaml-card workspace-placeholder">
-            <h2>Settings</h2>
           </section>
         </div>
       </section>

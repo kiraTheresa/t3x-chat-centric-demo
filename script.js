@@ -3,6 +3,7 @@ const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-
 const card = document.querySelector('#workspace-object');
 const tabList = document.querySelector('.workspace-tabs');
 const launcherTab = document.querySelector('#workspace-launch-tab');
+const standardTab = document.querySelector('#workspace-standard-tab');
 const launcher = document.querySelector('#workspace-launch-panel');
 const cardSearch = launcher.querySelector('[data-card-search]');
 const newTab = document.querySelector('[data-new-tab]');
@@ -64,8 +65,12 @@ function mountWorkspace() {
 
   let saved;
   let draft;
-  let activeTab = launcherTab;
+  let activeTab = standardTab;
   let roots = [];
+  const standard = mountStandardFlow(
+    () => saved,
+    (changes) => { saved = changes; },
+  );
 
   function showMessage(text) {
     message.textContent = text;
@@ -343,9 +348,7 @@ function mountWorkspace() {
       section.hidden = true;
       for (const tile of section.querySelectorAll('[data-open]')) {
         const label = tile.textContent.trim().toLowerCase();
-        const keywords = tile.dataset.keywords ?? '';
-        const visible = (!section.hasAttribute('data-search-only') || Boolean(query))
-          && `${label} ${keywords}`.includes(query);
+        const visible = label.includes(query);
         tile.hidden = !visible;
         if (visible) {
           matches.push(tile);
@@ -382,6 +385,14 @@ function mountWorkspace() {
   });
   newTab.addEventListener('click', () => {
     if (changeTab(launcherTab)) cardSearch.focus();
+  });
+
+  const chatDraft = document.querySelector('[data-chat-draft]');
+  chatDraft.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (activeTab !== standardTab && !changeTab(standardTab)) return;
+    standard.openFromChat(chatDraft.dataset.chatDraft, !draft);
   });
 
   const expand = document.querySelector('[data-expand]');
@@ -424,9 +435,13 @@ function mountWorkspace() {
   return {
     load(text, data) {
       saved = { text, data };
+      standard.load(saved);
       if (activeTab.dataset.view) render();
     },
-    showMessage,
+    showMessage(text) {
+      showMessage(text);
+      standard.fail(text);
+    },
   };
 }
 
@@ -449,3 +464,255 @@ async function loadWorkspace() {
 }
 
 loadWorkspace();
+
+function mountStandardFlow(getWorkingCopy, applyWorkingCopy) {
+  const panel = document.querySelector('#workspace-standard-panel');
+  const heading = panel.querySelector('[data-step-title]');
+  const body = panel.querySelector('[data-step-content]');
+  const status = panel.querySelector('[data-step-status]');
+  const actions = panel.querySelector('[data-step-actions]');
+  const versionLabel = document.querySelector('[data-workspace-version]');
+
+  let baseline;
+  let savedDraft;
+  let review;
+  let revision = 6;
+  let started = false;
+  const history = [];
+
+  function titleOf(copy) {
+    return typeof copy?.data?.title === 'string' ? copy.data.title : '';
+  }
+
+  function fields(pairs) {
+    const list = document.createElement('dl');
+    list.className = 'standard-facts';
+    for (const [label, value] of pairs) {
+      const field = document.createElement('div');
+      const name = document.createElement('dt');
+      const text = document.createElement('dd');
+      name.textContent = label;
+      text.textContent = value;
+      field.append(name, text);
+      list.append(field);
+    }
+    return list;
+  }
+
+  function diff(before, after) {
+    return fields([
+      ['Previous title', titleOf(before) || '(empty)'],
+      ['Proposed title', titleOf(after) || '(empty)'],
+    ]);
+  }
+
+  function screen(title, content, primary, secondary, note = '') {
+    heading.textContent = title;
+    body.replaceChildren(content);
+    status.textContent = note;
+    status.hidden = !note;
+    actions.replaceChildren();
+    actions.hidden = !primary;
+
+    function button(action, isPrimary) {
+      const element = document.createElement('button');
+      element.type = 'button';
+      if (isPrimary) element.className = 'is-primary';
+      element.textContent = action.label;
+      element.addEventListener('click', action.run);
+      actions.append(element);
+      return element;
+    }
+
+    if (secondary) button(secondary, false);
+    return primary ? button(primary, true) : null;
+  }
+
+  function go(step) {
+    step();
+    heading.focus();
+  }
+
+  function draftPage() {
+    const current = getWorkingCopy();
+    const changed = titleOf(current) !== titleOf(baseline);
+    const edit = {
+      label: 'Edit draft',
+      run: () => {
+        started = true;
+        go(editPage);
+      },
+    };
+
+    if (changed) {
+      screen('Draft', diff(baseline, current), {
+        label: 'Continue to save',
+        run: () => {
+          started = true;
+          go(savePage);
+        },
+      }, edit, 'Local change applied');
+    } else {
+      screen('Draft', fields([
+        ['File', 'workspace.yaml'],
+        ['Title', titleOf(current) || '(empty)'],
+      ]), edit);
+    }
+  }
+
+  function editPage() {
+    const copy = getWorkingCopy();
+    const original = titleOf(copy);
+    const label = document.createElement('label');
+    label.className = 'standard-field';
+    label.textContent = 'Title';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = original;
+    label.append(input);
+
+    const apply = screen('Edit draft', label, {
+      label: 'Apply',
+      run: () => {
+        const data = { ...copy.data, title: input.value };
+        applyWorkingCopy({ data, text: jsyaml.dump(data) });
+        go(savePage);
+      },
+    }, {
+      label: 'Cancel',
+      run: () => go(draftPage),
+    });
+    apply.disabled = true;
+    input.addEventListener('input', () => { apply.disabled = input.value === original; });
+  }
+
+  function savePage() {
+    screen('Save draft', diff(baseline, getWorkingCopy()), {
+      label: 'Save draft',
+      run: () => {
+        savedDraft = { copy: getWorkingCopy(), revision: ++revision };
+        versionLabel.textContent = `Draft r${savedDraft.revision}`;
+        go(diffPage);
+      },
+    }, {
+      label: 'Back to edit',
+      run: () => go(editPage),
+    }, 'Local change applied');
+  }
+
+  function diffPage() {
+    screen('Diff', diff(baseline, savedDraft.copy), {
+      label: 'Prepare review',
+      run: () => {
+        review = { base: baseline, draft: savedDraft, check: 'pending' };
+        go(verifyPage);
+      },
+    }, {
+      label: 'Back to edit',
+      run: () => go(editPage),
+    }, `Saved draft r${savedDraft.revision}`);
+  }
+
+  function verifyPage() {
+    const back = { label: 'Back to diff', run: () => go(diffPage) };
+    const evidence = diff(review.base, review.draft.copy);
+    if (review.check === 'failed') {
+      screen('Verify', evidence, {
+        label: 'Back to edit',
+        run: () => go(editPage),
+      }, null, 'Failed · Title is required');
+      return;
+    }
+
+    const passed = review.check === 'passed';
+    screen('Verify', evidence, passed ? {
+      label: 'Continue to review',
+      run: () => go(reviewPage),
+    } : {
+      label: 'Run verification',
+      run: () => {
+        review.check = titleOf(review.draft.copy).trim() ? 'passed' : 'failed';
+        go(verifyPage);
+      },
+    }, back, passed
+      ? 'Passed · Title is present'
+      : `Review r${review.draft.revision} · Title is required`);
+  }
+
+  function reviewPage() {
+    screen('Review', diff(review.base, review.draft.copy), {
+      label: 'Accept',
+      run: () => go(commitPage),
+    }, {
+      label: 'Reject',
+      run: () => {
+        screen('Review rejected', diff(review.base, review.draft.copy), {
+          label: 'Back to draft',
+          run: () => go(draftPage),
+        });
+        heading.focus();
+      },
+    }, `Review r${review.draft.revision} · Verification passed`);
+  }
+
+  function commitPage() {
+    screen('Commit', diff(review.base, review.draft.copy), {
+      label: 'Commit',
+      run: () => {
+        baseline = review.draft.copy;
+        const version = `v${history.length}`;
+        history.unshift({ version, copy: baseline });
+        versionLabel.textContent = `State ${version}`;
+        go(historyPage);
+      },
+    }, null, `Review r${review.draft.revision} accepted`);
+  }
+
+  function historyPage() {
+    const list = document.createElement('ol');
+    list.className = 'standard-history';
+    for (const entry of history) {
+      const item = document.createElement('li');
+      const version = document.createElement('strong');
+      const title = document.createElement('span');
+      version.textContent = entry.version;
+      title.textContent = titleOf(entry.copy) || '(empty)';
+      item.append(version, title);
+      list.append(item);
+    }
+    screen('History', list, {
+      label: 'New draft',
+      run: () => {
+        versionLabel.textContent = 'Draft';
+        go(draftPage);
+      },
+    });
+  }
+
+  return {
+    load(copy) {
+      if (!isGroup(copy.data) || Array.isArray(copy.data)) {
+        this.fail('The standard workflow needs a YAML document with a title field.');
+        return;
+      }
+      baseline = copy;
+      history.push({ version: 'v0', copy });
+      draftPage();
+    },
+    openFromChat(title, canApply) {
+      if (baseline && !started && canApply && getWorkingCopy() === baseline) {
+        started = true;
+        const data = { ...baseline.data, title };
+        applyWorkingCopy({ data, text: jsyaml.dump(data) });
+        go(draftPage);
+        return;
+      }
+      heading.focus();
+    },
+    fail(text) {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      screen('Draft', paragraph);
+    },
+  };
+}
