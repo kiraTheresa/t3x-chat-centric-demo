@@ -55,20 +55,47 @@
     <p class="draft" data-workspace-version>Draft r6</p>
     <div class="workspace-panels">
       <section class="panel chat-panel" aria-label="Conversation">
-        <h2 class="chat-heading">Chat</h2>
-        <ol class="chat-messages">
-          <li class="chat-message chat-message-user">
-            <span class="chat-speaker">You</span>
-            <p>Rename the document to “Minecraft Sword Guide”.</p>
-          </li>
-          <li class="chat-message">
-            <span class="chat-speaker">T3X Assistant</span>
-            <p>The title change is ready to save.</p>
-            <a class="chat-draft-link" href="#workspace-standard-panel" data-chat-draft="Minecraft Sword Guide">
-              Open draft <span aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ol>
+        <div class="chat-header">
+          <button type="button" class="chat-sidebar-toggle" data-chat-toggle aria-expanded="false" aria-controls="chat-conversations" aria-label="Show conversations" title="Conversations">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M9 4v16"></path>
+            </svg>
+          </button>
+          <h2 class="chat-heading" data-chat-title>Draft conversation</h2>
+        </div>
+        <div class="chat-body">
+          <nav class="chat-sidebar" id="chat-conversations" aria-label="Conversations" hidden>
+            <button type="button" data-chat-conversation="draft" aria-current="true">Draft conversation</button>
+            <button type="button" data-chat-conversation="pr">PR conversation</button>
+          </nav>
+          <ol class="chat-messages" data-chat-thread="draft">
+            <li class="chat-message chat-message-user">
+              <span class="chat-speaker">You</span>
+              <p>Rename the document to “Minecraft Sword Guide”.</p>
+            </li>
+            <li class="chat-message">
+              <span class="chat-speaker">T3X Assistant</span>
+              <p>The title change is ready to save.</p>
+              <a class="chat-card-link" href="#workspace-standard-panel" data-chat-draft="Minecraft Sword Guide">
+                Open draft <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ol>
+          <ol class="chat-messages" data-chat-thread="pr" hidden>
+            <li class="chat-message chat-message-user">
+              <span class="chat-speaker">You</span>
+              <p>Open the pull request for the checklist update.</p>
+            </li>
+            <li class="chat-message">
+              <span class="chat-speaker">T3X Assistant</span>
+              <p>Here’s the pull request.</p>
+              <a class="chat-card-link" href="#workspace-pr-panel" data-open="pr">
+                Open PR <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ol>
+        </div>
       </section>
       <section class="workspace-tools" aria-label="Workspace tools">
         <div class="workspace-tab-bar">

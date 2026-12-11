@@ -767,15 +767,80 @@ textarea.structure-input {
   cursor: default;
 }
 
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
 .chat-heading {
   margin: 0;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
   font-size: 14px;
   font-weight: 650;
 }
 
-.chat-messages {
+.chat-sidebar-toggle,
+.chat-sidebar button {
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.chat-sidebar-toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.chat-sidebar-toggle:hover,
+.chat-sidebar-toggle[aria-expanded="true"],
+.chat-sidebar button:hover,
+.chat-sidebar button[aria-current="true"] {
+  background: #eaeaea;
+}
+
+.chat-body {
+  position: relative;
+  flex: 1;
+}
+
+.chat-sidebar {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(210px, 78%);
+  padding: 8px;
+  border-inline-end: 1px solid var(--border);
+  border-radius: 0 0 0 9px;
+  background: var(--page);
+}
+
+.chat-sidebar button {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.chat-sidebar button[aria-current="true"] {
+  font-weight: 600;
+}
+
+.chat-messages:not([hidden]) {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -808,7 +873,7 @@ textarea.structure-input {
   overflow-wrap: anywhere;
 }
 
-.chat-draft-link {
+.chat-card-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;

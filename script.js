@@ -373,7 +373,13 @@ function mountWorkspace() {
   }
 
   for (const tile of document.querySelectorAll('[data-open]')) {
-    tile.addEventListener('click', () => openCard(tile));
+    tile.addEventListener('click', (event) => {
+      if (tile.matches('a')) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+      }
+      openCard(tile);
+    });
   }
   cardSearch.addEventListener('input', filterCards);
   cardSearch.addEventListener('keydown', (event) => {
@@ -386,6 +392,39 @@ function mountWorkspace() {
   newTab.addEventListener('click', () => {
     if (changeTab(launcherTab)) cardSearch.focus();
   });
+
+  const chatToggle = document.querySelector('[data-chat-toggle]');
+  const chatSidebar = document.getElementById('chat-conversations');
+  const conversations = Array.from(chatSidebar.querySelectorAll('[data-chat-conversation]'));
+  const threads = document.querySelectorAll('[data-chat-thread]');
+  const chatTitle = document.querySelector('[data-chat-title]');
+
+  function showConversations(open) {
+    chatSidebar.hidden = !open;
+    chatToggle.setAttribute('aria-expanded', String(open));
+    chatToggle.setAttribute('aria-label', open ? 'Hide conversations' : 'Show conversations');
+    if (open) chatSidebar.querySelector('[aria-current]').focus();
+    else chatToggle.focus();
+  }
+
+  chatToggle.addEventListener('click', () => showConversations(chatSidebar.hidden));
+  chatSidebar.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') showConversations(false);
+  });
+
+  for (const conversation of conversations) {
+    conversation.addEventListener('click', () => {
+      for (const item of conversations) {
+        if (item === conversation) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      }
+      for (const thread of threads) {
+        thread.hidden = thread.dataset.chatThread !== conversation.dataset.chatConversation;
+      }
+      chatTitle.textContent = conversation.textContent;
+      showConversations(false);
+    });
+  }
 
   const chatDraft = document.querySelector('[data-chat-draft]');
   chatDraft.addEventListener('click', (event) => {
