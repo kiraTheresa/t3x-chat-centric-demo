@@ -1,0 +1,61 @@
+title: Minecraft Swords
+edition: Java Edition
+
+swords:
+  - name: Wooden Sword
+    damage: 4
+    durability: 59
+    recommendation: "★★☆☆☆"
+    review: >-
+      Two planks and a stick buy you a little courage on your first night.
+      By sunrise, it's mostly a souvenir from the time you tried to fight
+      a zombie with furniture.
+
+  - name: Golden Sword
+    damage: 4
+    durability: 32
+    recommendation: "★☆☆☆☆"
+    review: >-
+      Gorgeous in an item frame. Take it into a cave and you'll spend half
+      the trip admiring it and the other half wondering where it went.
+
+  - name: Stone Sword
+    damage: 5
+    durability: 131
+    recommendation: "★★★☆☆"
+    review: >-
+      Cheap, dependable, and made from the stuff you dug through to get here.
+      When it breaks, the cave walls are already stocking your replacement.
+
+  - name: Copper Sword
+    damage: 5
+    durability: 190
+    recommendation: "★★★☆☆"
+    review: >-
+      It hits like stone and sticks around longer. Finally, something to do
+      with that pile of copper you swore was for the roof.
+
+  - name: Iron Sword
+    damage: 6
+    durability: 250
+    recommendation: "★★★★☆"
+    review: >-
+      The sword you grab when you're only going out for ten minutes and
+      somehow end up three caves away from home. Worth keeping by the door.
+
+  - name: Diamond Sword
+    damage: 7
+    durability: 1561
+    recommendation: "★★★★★"
+    review: >-
+      The first sword that makes you turn around and investigate a noise
+      you used to run from. You'll still jump when a creeper hisses.
+
+  - name: Netherite Sword
+    damage: 8
+    durability: 2031
+    recommendation: "★★★★★"
+    review: >-
+      The reward for spending an evening digging through the Nether and
+      calling it a relaxing hobby. Give it a name before you inevitably
+      start referring to it as your favorite possession.
